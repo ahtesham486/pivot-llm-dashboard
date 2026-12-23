@@ -1,0 +1,305 @@
+{
+  "scope": "Stages 0–3 plus existing Daily 3",
+  "feature_count": 37,
+  "frontend_root": "frontend/lib/features/onboarding + frontend/lib/features/dashboard + frontend/lib/engine",
+  "does_not_certify_live_provider_acceptance": true,
+  "features": [
+    {
+      "feature_id": "F135",
+      "stage": 0,
+      "integration": "Engineering: registered adapters, actual benchmark receipts, qualified model/provider routes and revocation.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F136",
+      "stage": 0,
+      "integration": "Shared input contracts, explicit confirmation, source-aware result/limitations views and visible API/schema errors. Provider outputs remain server-validated.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F137",
+      "stage": 0,
+      "integration": "Accepted background actions close their submission dialog immediately; Overview and Privacy & activity provide auto-refreshing active-job status, pagination, cancellation/retry and failure details. Stable mutation keys survive token refresh.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F139",
+      "stage": 0,
+      "integration": "Separate consent controls/history, temporary upload expiry/deletion, cleanup and explicit destructive account deletion. Account isolation remains server-enforced.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F140",
+      "stage": 0,
+      "integration": "Active platform rules; administrator versioned policy/feature-switch form and references. No experimental control is silently enabled.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F138",
+      "stage": 0,
+      "integration": "Creator/admin usage, cost coverage and latency; administrator referenced shared-cost allocation form. Missing prices remain unknown.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F118",
+      "stage": 0,
+      "integration": "Actual rendered Daily 3 display receipt and owned learning-event provenance. Existing backend event capture remains automatic.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Engineering (administrator); Settings → Privacy & activity; Dashboard jobs"
+    },
+    {
+      "feature_id": "F048",
+      "stage": 1,
+      "integration": "Real Instagram OAuth connection/reconnection and six-platform capability registry with the other platforms explicitly unavailable.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F051",
+      "stage": 1,
+      "integration": "Imported source/availability/analysis state, authorized upload and ordered visual review, metadata-only/missing-media limitations.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F053",
+      "stage": 1,
+      "integration": "Connection status, fresh OAuth reconnect, sync/job errors and explicit newest-50/overflow admission.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F049",
+      "stage": 1,
+      "integration": "Connected-identity audit/DNA, niche profile and today's identity-bound Daily 3. Session changes clear the workspace; the backend checks ownership.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F056",
+      "stage": 1,
+      "integration": "Measurement definitions, source evidence, maturity and limitations in post, analysis and outcome views.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F050",
+      "stage": 1,
+      "integration": "Automatic OAuth-triggered import, sync progress, paginated posts and separate 90-day baseline views.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F057",
+      "stage": 1,
+      "integration": "Pre-connection, rolling, growth and first-eight-week reference panels.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F052",
+      "stage": 1,
+      "integration": "Manual sync, automatic discovery preferences, overlap/high-water/reconciliation evidence and durable jobs.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F054",
+      "stage": 1,
+      "integration": "Removed/restored state, changed-caption extraction and administrator explicit revision migration.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F055",
+      "stage": 1,
+      "integration": "Metrics refresh actions and independently readable counters/outcomes; no video re-analysis is presented as necessary.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F117",
+      "stage": 1,
+      "integration": "Frozen publication baseline and current early/D7/D28 observations, including maturity/coverage gaps.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F115",
+      "stage": 1,
+      "integration": "Saved content, immutable original/version history, original-idea refinement and origin-aware publication records/corrections.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F114",
+      "stage": 1,
+      "integration": "Exact-version match intent, match proposal/confirmation and corrected attribution. Ambiguous proposals stay explicit.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Onboarding steps 1–4; Settings → Instagram accounts; Content Bank → Imported Instagram posts; Analytics → Publications & baselines; What to Post → versions"
+    },
+    {
+      "feature_id": "F021",
+      "stage": 2,
+      "integration": "Post evidence/admission inspector, metadata-overflow labels and ordinary versus deep actions.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F059",
+      "stage": 2,
+      "integration": "Local speech capability/transcription, structured transcript/image observations and explicit video-visual boundary.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F060",
+      "stage": 2,
+      "integration": "Observed timestamps, exact quotation-based results and silent/untimed/multilingual limitations in completed job results.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F067",
+      "stage": 2,
+      "integration": "Owned static-image upload and structured image review.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F064",
+      "stage": 2,
+      "integration": "Ordered carousel upload IDs, expected count/positions and full-sequence review.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F066",
+      "stage": 2,
+      "integration": "Explicit missing-child/gap state and server cache/repost provenance in review results; no originality verification claim.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F068",
+      "stage": 2,
+      "integration": "Engineering: real gold-revision imports, evaluation/drift receipts, migration and speech policy; user-facing retry/errors.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F061",
+      "stage": 2,
+      "integration": "Contrasting-example deep analysis with bounded count and honest insufficient-sample results.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "AI Creation → Content understanding; Content Bank → Uploads & content understanding; Settings → Engineering (gold sets/speech policy)"
+    },
+    {
+      "feature_id": "F023",
+      "stage": 3,
+      "integration": "Creator-local ambition/time form, actual effort feedback from an owned package and readable execution policy.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F015",
+      "stage": 3,
+      "integration": "Observed category shares, refresh and per-source correction against the current fingerprint.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F016",
+      "stage": 3,
+      "integration": "Evidence-built fingerprint, correction-needed states, screened leader relevance and creator-selected tier.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F078",
+      "stage": 3,
+      "integration": "Correctable source-grounded identity, confirmed dimensions and refresh through actual jobs.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F087",
+      "stage": 3,
+      "integration": "Read effective niche/risk policy; administrator validated subtype/parent/overlay policy.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F088",
+      "stage": 3,
+      "integration": "Explicit typed protected subjects, version-bound subject-changing authorization and applied immutable derivative. Conflicts are visible.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F089",
+      "stage": 3,
+      "integration": "Confirmed permanent constraints versus clearly version-scoped iteration text/chips/voice transcript.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F042",
+      "stage": 3,
+      "integration": "Actual server advice and rationale rendered separately from creator scripts/captions; no client mock strategist response.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    },
+    {
+      "feature_id": "F107",
+      "stage": 3,
+      "integration": "Native/creator-supplied/empty/unavailable discovery fields, source timestamps, gaps and explicit supplied-field snapshot.",
+      "status": "UI_INTEGRATED",
+      "live_account_acceptance": "Pending authorized Meta connection and feature-specific evidence where required",
+      "web_location": "Settings → Creator profile & leaders / Creator DNA; What to Post → effort, editing and protected subjects"
+    }
+  ],
+  "delivery_model": "Original four-step onboarding and original dashboard sidebar with embedded connected Stage 0–3 sections; no separate engine shell required."
+}
