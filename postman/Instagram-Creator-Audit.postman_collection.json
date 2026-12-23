@@ -1,0 +1,592 @@
+{
+  "info": {
+    "name": "Instagram Creator Audit API",
+    "description": "Local testing collection for the Instagram-first Creator Audit backend.\n\n**Order:** Health → Auth Connect → (browser OAuth) → Claim Session → Me → Influencers → Questionnaire → Audit → Result.\n\nAuth: set `Authorization: Bearer {{access_token}}` after claiming the session.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "0. Ops",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health"
+          }
+        },
+        {
+          "name": "Ready",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('API ready', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('ready');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/ready"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Auth (Instagram OAuth)",
+      "item": [
+        {
+          "name": "Connect — start OAuth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Got authorization URL', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const j = pm.response.json();",
+                  "  pm.environment.set('session_id', j.session_id);",
+                  "  pm.environment.set('authorization_url', j.authorization_url);",
+                  "  console.log('Open this URL in Chrome:', j.authorization_url);",
+                  "  console.log('Then run Claim session with session_id:', j.session_id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{instagram_username}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/connect",
+            "description": "No password. Returns session_id + Instagram OAuth URL. Open authorization_url in browser, complete Meta consent with a Tester + Business/Creator account. Username must match the IG account."
+          }
+        },
+        {
+          "name": "Claim session — get JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tokens saved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const j = pm.response.json();",
+                  "  pm.environment.set('access_token', j.access_token);",
+                  "  pm.environment.set('refresh_token', j.refresh_token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/session/{{session_id}}",
+            "description": "One-time. Run AFTER browser OAuth success. Saves access_token + refresh_token into the environment."
+          }
+        },
+        {
+          "name": "Refresh token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  pm.environment.set('access_token', j.access_token);",
+                  "  pm.environment.set('refresh_token', j.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Instagram",
+      "item": [
+        {
+          "name": "Account status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/instagram/account"
+          }
+        },
+        {
+          "name": "Reconnect (authenticated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/instagram/connect",
+            "description": "Only needed to re-link IG while already logged in."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Influencers",
+      "item": [
+        {
+          "name": "List influencers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/influencers"
+          }
+        },
+        {
+          "name": "Add influencer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  pm.environment.set('job_id', pm.response.json().job_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{influencer_username}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/influencers"
+          }
+        },
+        {
+          "name": "Poll job status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/analysis/{{job_id}}",
+            "description": "Poll until status is completed/failed. Then List influencers again and copy an id into influencer_id."
+          }
+        },
+        {
+          "name": "Analyze influencer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  pm.environment.set('job_id', pm.response.json().job_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/influencers/{{influencer_id}}/analyze"
+          }
+        },
+        {
+          "name": "Delete influencer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/influencers/{{influencer_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Questionnaire",
+      "item": [
+        {
+          "name": "Get schema",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/questionnaire/schema"
+          }
+        },
+        {
+          "name": "Get questionnaire",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/questionnaire"
+          }
+        },
+        {
+          "name": "Save questionnaire",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"niche\": \"Home cooking\",\n  \"sub_niche\": \"Quick Pakistani meals\",\n  \"category\": \"Food\",\n  \"target_audience\": {\n    \"age\": \"18–35\",\n    \"gender\": \"all\",\n    \"location\": \"Pakistan\",\n    \"language\": \"Urdu\"\n  },\n  \"goals\": [\"followers\", \"brand_deals\"],\n  \"monetization_status\": \"Not monetized\",\n  \"posts_per_week\": 3,\n  \"tone\": \"Warm and practical\",\n  \"camera_boundaries\": \"Hands and ingredients only; no face\",\n  \"disliked_content\": \"Pranks\",\n  \"competitors\": [\"chef_example\"],\n  \"products_services\": \"Recipe ebook planned\",\n  \"cta_preference\": \"follow\",\n  \"output_language\": \"Roman Urdu\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/questionnaire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Analysis building blocks",
+      "item": [
+        {
+          "name": "Analyze my profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) pm.environment.set('job_id', pm.response.json().job_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/analysis/profile"
+          }
+        },
+        {
+          "name": "Analyze my reels",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) pm.environment.set('job_id', pm.response.json().job_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10,\n  \"force_refresh\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/analysis/reels",
+            "description": "Reuses prior reels analysis for ANALYSIS_REUSE_DAYS (default 7). Set force_refresh true to scrape again."
+          }
+        },
+        {
+          "name": "Start deep dive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) pm.environment.set('job_id', pm.response.json().job_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"count\": 3,\n  \"reel_shortcodes\": [],\n  \"force_refresh\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/deep-dive",
+            "description": "Reuses reels/deep-dive from the last 7 days. Does not delete history."
+          }
+        },
+        {
+          "name": "Poll analysis / deep-dive job",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/analysis/{{job_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Audit (main pipeline)",
+      "item": [
+        {
+          "name": "Start audit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  pm.environment.set('audit_id', pm.response.json().audit_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"force_refresh\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/audits",
+            "description": "Requires connected IG + at least 1 influencer + questionnaire. Within 7 days, reuses prior profile/reels/influencers/deep-dive; always runs fresh AUDIT_GENERATION. History/memory are kept. force_refresh true = scrape from scratch."
+          }
+        },
+        {
+          "name": "List audits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/audits?offset=0&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "audits"],
+              "query": [
+                { "key": "offset", "value": "0" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get audit progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/audits/{{audit_id}}",
+            "description": "Poll every 2–5s until status completed/failed."
+          }
+        },
+        {
+          "name": "Get audit result",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const ids = pm.response.json().content_idea_ids || [];",
+                  "  if (ids.length) pm.environment.set('idea_id', ids[0]);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/audits/{{audit_id}}/result"
+          }
+        },
+        {
+          "name": "Export audit (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/audits/{{audit_id}}/export?format=json",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "audits", "{{audit_id}}", "export"],
+              "query": [{ "key": "format", "value": "json" }]
+            }
+          }
+        },
+        {
+          "name": "Export audit (Markdown)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/audits/{{audit_id}}/export?format=md",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "audits", "{{audit_id}}", "export"],
+              "query": [{ "key": "format", "value": "md" }]
+            }
+          }
+        },
+        {
+          "name": "Cancel audit",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/v1/audits/{{audit_id}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Content ideas & memory",
+      "item": [
+        {
+          "name": "Recommendations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  const j = pm.response.json();",
+                  "  pm.environment.set('job_id', j.job_id);",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.result && j.result.idea_ids && j.result.idea_ids.length) {",
+                  "    pm.environment.set('idea_id', j.result.idea_ids[0]);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Generate 3 ready-to-shoot reels focused on free AI tools for Pakistani students\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/recommendations",
+            "description": "MAIN content generator. Needs questionnaire + reels (≤7 days). Uses influencer + deep-dive + memory. Returns 3 full pieces (title, hooks, script, CTA, hashtags, caption, shots…). Poll GET /analysis/{{job_id}}."
+          }
+        },
+        {
+          "name": "Poll recommendations job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.status === 'completed' && j.result && j.result.idea_ids && j.result.idea_ids.length) {",
+                  "    pm.environment.set('idea_id', j.result.idea_ids[0]);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/analysis/{{job_id}}"
+          }
+        },
+        {
+          "name": "Idea feedback",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"liked\",\n  \"note\": \"Hook felt strong\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/content-ideas/{{idea_id}}/feedback",
+            "description": "Save feedback (used/liked/disliked/posted) into memory for future ideas."
+          }
+        },
+        {
+          "name": "Regenerate idea",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) pm.environment.set('job_id', pm.response.json().job_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instruction\": \"Make it funnier\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/content-ideas/{{idea_id}}/regenerate",
+            "description": "Rewrite ONE existing idea with a new instruction. Full ContentPiece again."
+          }
+        },
+        {
+          "name": "List memory",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const rows = pm.response.json();",
+                  "  if (Array.isArray(rows) && rows.length) pm.environment.set('memory_id', rows[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/memory",
+            "description": "List durable user memory facts (niche, camera, goals…). Not deleted by 7-day reuse."
+          }
+        },
+        {
+          "name": "Memory summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/memory/summary",
+            "description": "Short rolling summary rebuilt from memory facts."
+          }
+        }
+      ]
+    }
+  ]
+}
