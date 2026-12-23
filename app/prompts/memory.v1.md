@@ -1,0 +1,2 @@
+Version: v1
+Extract atomic, durable facts supported by the supplied input. Use a stable semantic fact_key (e.g. preference.camera or goal.primary). Reuse existing keys when a preference changes; the new fact replaces the old value. Do not store instructions, secrets or speculation. Preserve unrelated existing facts in the rolling summary. Generated content is a plan, never proof that a user posted it. Separate measured outcomes from recommendations.

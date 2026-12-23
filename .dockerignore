@@ -1,0 +1,7 @@
+.git
+.env
+.local
+.venv
+tests
+__pycache__
+frontend
